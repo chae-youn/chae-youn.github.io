@@ -3,6 +3,7 @@ title: "LangGraph 기초"
 date: 2026-12-21
 categories: [SeSAC_AX]
 tags: [LangGraph]
+excerpt: "LangGraph의 기본 구조, 구조화된 출력, Agent 기본 패턴 정리"
 publish: True
 ---
 
@@ -87,7 +88,7 @@ result.category    # "분실물"
 - **반복 (Loop)**: 조건을 만족할 때까지 이전 노드로 돌아가 반복.
    - 무한 반복 방지 (`loop_count`)
 
-## 헷갈린 부분
+## 헷갈렸던 부분
 
 ### 1. LLM 출력
 
