@@ -13,6 +13,8 @@ $sans-serif: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Go
 
 $post-font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; // 글 화면 전용
 
+$monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; // 코드 글꼴
+
 $doc-font-size: 16px;
 $doc-font-size-medium: 16px;
 $doc-font-size-large: 16px;
@@ -32,7 +34,7 @@ $footer-background-color: #f3efe9;
 $max-width: 1120px;
 
 /* 코드 블록 색 (밝은 배경) */
-$base00: #f8f6f2; // 배경
+$base00: #f6f8fa; // 배경
 $base01: #efebe4;
 $base02: #e4ded5;
 $base03: #857c74;
@@ -45,8 +47,8 @@ $base09: #a8501f;
 $base0a: #8a5a00;
 $base0b: #3f7a4a; // 문자열
 $base0c: #5f6b73;
-$base0d: #2b2724; // 함수 이름, 본문 속 인라인 코드
-$base0e: #8a3f7d; // 키워드
+$base0d: #2a5db0; // 함수 이름
+$base0e: #a3267f; // 키워드
 $base0f: #b4532a;
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
@@ -435,6 +437,16 @@ html.lenis body {
   color: $muted-text-color;
 }
 
+/* 하위 번호 목록 모양: 1) 2) 3) (노트에는 1. 2. 3. 으로 쓰기) */
+@counter-style paren {
+  system: extends decimal;
+  suffix: ") ";
+}
+
+.page__content ol ol {
+  list-style-type: paren;
+}
+
 /* 글 화면: 하얀 카드 */
 .layout--single {
   .page__inner-wrap {
@@ -478,18 +490,18 @@ html.lenis body {
 
     /* 제목: 큰 주제는 크게 띄우고, 바로 아래 내용과는 가깝게 */
     h2 {
-      margin: 2.2em 0 0.7em;
-      padding: 0;
-      font-size: clamp(25px, 5vw, 30px);
+      margin: 40px 0 16px;
+      padding: 0 0 0.3em;
+      font-size: 24px;
       font-weight: 700;
       line-height: 1.35;
       letter-spacing: -0.02em;
-      border: 0;
+      border-bottom: 1px solid $border-color;
     }
 
     h3 {
       margin: 1.9em 0 0.6em;
-      font-size: clamp(20px, 4vw, 22px);
+      font-size: 20px;
       font-weight: 700;
       line-height: 1.4;
       letter-spacing: -0.015em;
@@ -508,32 +520,17 @@ html.lenis body {
 
     ul,
     ol {
-      padding-inline-start: 1.4em;
+      padding-inline-start: 2em;
     }
 
     li {
       margin-bottom: 0.35em;
-
-      &::marker {
-        color: $muted-text-color;
-      }
     }
 
     /* 하위 목록이 있는 항목은 한 문단처럼 띄우기 */
     > ul > li:has(> ul, > ol),
     > ol > li:has(> ul, > ol) {
       margin-bottom: 1em;
-    }
-
-    /* 맨 위 항목의 굵은 이름은 크게, 하위 목록은 작게 */
-    > :is(ul, ol) > li > strong:first-child,
-    > :is(ul, ol) > li > p:first-child > strong:first-child {
-      font-size: 17px;
-    }
-
-    li > ul,
-    li > ol {
-      font-size: 15px;
     }
 
     /* 하위 목록 안은 촘촘하게 */
@@ -560,7 +557,14 @@ html.lenis body {
 
       h2 {
         margin-bottom: 0.5em;
+        padding: 0;
         font-size: 18px;
+        border: 0;
+      }
+
+      /* 주의, 참고 같은 문장은 본문보다 작게 (Summary 목록은 그대로) */
+      > p {
+        font-size: 14px;
       }
 
       > :first-child {
@@ -579,8 +583,8 @@ html.lenis body {
     :not(pre) > code {
       padding: 0.15em 0.4em;
       font-size: 0.88em;
-      color: $base0d;
-      background: #f5f1eb;
+      color: $text-color;
+      background: rgba(129, 139, 152, 0.12);
       border-radius: 5px;
 
       &::before,
@@ -595,11 +599,16 @@ html.lenis body {
       line-height: 1.55;
       word-break: normal;
       overflow-wrap: normal;
-      border: 1px solid $border-color;
+      border: 1px solid #e4e8ec;
       border-radius: 10px;
 
       pre.highlight {
         padding: 12px 16px;
+      }
+
+      /* from, import 도 키워드 색으로 */
+      .kn {
+        color: $base0e;
       }
     }
 
