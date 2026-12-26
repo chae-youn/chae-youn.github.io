@@ -1,7 +1,7 @@
 ---
 title: "LangGraph 기초"
 date: 2026-12-21
-categories: [SeSAC_AX]
+categories: [SeSAC_AI]
 tags: [LangGraph]
 excerpt: "LangGraph의 기본 구조, 구조화된 출력, Agent 기본 패턴 정리"
 publish: True
@@ -125,4 +125,4 @@ result.category    # "분실물"
 
 > **주의**: 반복(Loop)에서 다시 답변할 때 질문을 `[-1]`로 꺼내면, 질문이 아니라 이전 AI 답변이 나온다.
 
-[실습 노트북 보기 (.ipynb)](https://github.com/chae-youn/chae-youn.github.io/blob/main/assets/study-notes/SeSAC_AX/2026-12-21_langgraph_basics.ipynb)
+[실습 노트북 보기 (.ipynb)](https://github.com/chae-youn/chae-youn.github.io/blob/main/assets/study-notes/SeSAC_AI/2026-12-21_langgraph_basics.ipynb)
