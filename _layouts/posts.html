@@ -22,9 +22,40 @@ layout: archive
     <h2 class="archive__subtitle">{{ year.name }}</h2>
     <div class="entries-{{ entries_layout }}">
       {% for post in year.items %}
-        {% include archive-single.html type=entries_layout %}
+        <div data-categories="{% for category in post.categories %}{{ category | slugify }} {% endfor %}">
+          {% include archive-single.html type=entries_layout %}
+        </div>
       {% endfor %}
     </div>
     <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
   </section>
 {% endfor %}
+
+<script>
+  /* 주소가 /posts/#카테고리 이면 그 카테고리 글만 표시 */
+  (function () {
+    var links = Array.from(document.querySelectorAll(".category-nav a"));
+
+    function filter() {
+      var slug = decodeURIComponent(location.hash.slice(1));
+      var current = links.find(function (a) { return a.dataset.category === slug; });
+      if (!current) return; /* #2026, #page-title 같은 일반 앵커는 무시 */
+
+      links.forEach(function (a) {
+        if (a === current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      document.querySelectorAll("[data-categories]").forEach(function (el) {
+        el.hidden = slug !== "" && !el.dataset.categories.split(" ").includes(slug);
+      });
+      document.querySelectorAll(".taxonomy__section").forEach(function (section) {
+        section.hidden = !section.querySelector("[data-categories]:not([hidden])");
+      });
+      /* 연도별 글 수는 전체 기준이라 필터 중에는 숨김 */
+      document.querySelector(".taxonomy__index").hidden = slug !== "";
+    }
+
+    window.addEventListener("hashchange", filter);
+    filter();
+  })();
+</script>

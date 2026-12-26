@@ -45,7 +45,7 @@ $base09: #a8501f;
 $base0a: #8a5a00;
 $base0b: #3f7a4a; // 문자열
 $base0c: #5f6b73;
-$base0d: #2f6690;
+$base0d: #2b2724; // 함수 이름, 본문 속 인라인 코드
 $base0e: #8a3f7d; // 키워드
 $base0f: #b4532a;
 
@@ -194,6 +194,66 @@ html.lenis body {
       }
     }
   }
+}
+
+/* Sidebar: 카테고리 카드 (_includes/sidebar-categories.html) */
+.category-nav {
+  padding: 18px 14px;
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: $card-radius;
+  box-shadow: $card-shadow;
+
+  .category-nav__title {
+    margin: 0 10px 8px;
+    font-family: $sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 13.5px;
+    color: $text-color;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    border-radius: 8px;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    &[aria-current] {
+      font-weight: 600;
+      color: $primary-color;
+      background: $chip-bg;
+    }
+  }
+}
+
+.category-nav__count {
+  font-weight: 400;
+  color: $muted-text-color;
+}
+
+/* 카테고리 필터로 숨긴 항목 (테마의 display 값보다 우선) */
+.taxonomy__index[hidden],
+.taxonomy__section[hidden],
+[data-categories][hidden] {
+  display: none;
 }
 
 /* Home cards */

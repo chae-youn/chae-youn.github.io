@@ -1,0 +1,17 @@
+{% comment %} 글의 categories 값으로 자동 생성. Posts 목록과 개별 글의 사이드바에 표시 {% endcomment %}
+{% assign visible_posts = site.posts | where_exp: "item", "item.hidden != true" %}
+{% capture names %}{% for category in site.categories %}{{ category[0] }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
+{% assign names = names | split: "|" | sort_natural %}
+<nav class="category-nav" aria-label="Categories">
+  <h3 class="category-nav__title">Categories</h3>
+  <ul>
+    <li><a href="{{ '/posts/' | relative_url }}" data-category=""{% if page.layout == "posts" %} aria-current="true"{% endif %}><span>전체</span><span class="category-nav__count">{{ visible_posts | size }}</span></a></li>
+    {% for name in names %}
+      {% assign posts_in_category = site.categories[name] | where_exp: "item", "item.hidden != true" %}
+      {% if posts_in_category.size > 0 %}
+        {% assign slug = name | slugify %}
+        <li><a href="{{ '/posts/' | relative_url }}#{{ slug }}" data-category="{{ slug }}"{% if page.collection == "posts" and page.categories contains name %} aria-current="true"{% endif %}><span>{{ name }}</span><span class="category-nav__count">{{ posts_in_category | size }}</span></a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>

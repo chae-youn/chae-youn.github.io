@@ -212,7 +212,7 @@ markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 markdown: kramdown
 highlighter: rouge
 lsi: false
-excerpt_separator: "\n\n"
+excerpt_separator: "" # 첫 문장 자동 요약 끔. 글에 excerpt: 를 쓰면 그 문장만 목록에 표시
 incremental: false
 
 
@@ -235,7 +235,7 @@ sass:
 
 
 # Outputting
-permalink: /:categories/:title/
+permalink: /posts/:title/ # 카테고리를 바꿔도 글 주소가 유지되도록 카테고리는 넣지 않음
 timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
@@ -294,7 +294,7 @@ whitelist:
 #  - <base_path>/my-awesome-category/index.html ~> path: /
 category_archive:
   type: liquid
-  path: /categories/
+  path: /posts/ # 카테고리 링크 → /posts/#카테고리 (_layouts/posts.html 에서 필터)
 tag_archive:
   type: liquid
   path: /tags/
